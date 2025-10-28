@@ -1,0 +1,21 @@
+Question 1: Problem Definition
+
+a. Hypothetical AI Problem:
+👉 Predicting Student Dropout Rates in a University.
+
+b. Objectives (3):
+
+To identify students who are at high risk of dropping out based on their academic performance and attendance patterns.
+
+To enable the university to take early intervention measures such as academic counseling or financial aid.
+
+To analyze key factors contributing to student dropouts and recommend preventive strategies.
+
+c. Stakeholders (2):
+
+University Administration – uses insights to plan retention strategies.
+
+Students – receive timely support and intervention based on the predictions.
+
+d. Key Performance Indicator (KPI):
+🎯 Model Accuracy or F1-Score — measuring how well the AI model correctly identifies potential dropouts while minimizing false predictions.

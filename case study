@@ -1,0 +1,175 @@
+Part 2: Case Study — Predicting Patient Readmission Risk
+1. Problem Scope (5 points)
+
+a. Problem Definition:
+The hospital aims to build an AI system that predicts whether a patient is at risk of being readmitted within 30 days after discharge.
+This system will help improve patient care, optimize hospital resources, and reduce healthcare costs associated with avoidable readmissions.
+
+b. Objectives (3):
+
+To identify high-risk patients early and provide targeted post-discharge care.
+
+To reduce hospital readmission rates and improve overall treatment outcomes.
+
+To assist doctors and administrators in making data-driven decisions for better patient management.
+
+c. Stakeholders (3):
+
+Doctors and Nurses: Use predictions to provide follow-up care and adjust treatment plans.
+
+Hospital Management: Utilizes results to monitor readmission trends and allocate resources effectively.
+
+Patients: Benefit directly from personalized post-discharge support and monitoring.
+
+
+2. Data Strategy (10 points)
+a. Data Sources (2):
+
+Electronic Health Records (EHRs):
+
+Contain patient demographics, diagnoses, lab results, vital signs, medications, and discharge summaries.
+
+Essential for understanding clinical patterns leading to readmissions.
+
+Patient Demographics & Social Data:
+
+Includes age, gender, socioeconomic status, insurance type, and living conditions.
+
+Helps the model capture external factors that may influence recovery and readmission risk.
+
+b. Ethical Concerns (2):
+
+Patient Privacy and Data Security:
+
+Medical data is highly sensitive. Any data breach can violate privacy laws (e.g., HIPAA).
+
+Encryption, anonymization, and secure access controls must be applied to protect patient information.
+
+Algorithmic Bias:
+
+If data from certain groups (e.g., older adults or low-income patients) is underrepresented, predictions may unfairly favor or penalize them.
+
+Regular bias audits and fairness checks are needed.
+
+c. Preprocessing Pipeline (with Feature Engineering):
+Step	Description	Example/Goal
+1. Data Cleaning	Remove duplicates, fix incorrect values, and handle missing data.	Fill missing blood pressure readings with median values.
+2. Data Normalization	Scale numerical features to a uniform range for better model training.	Normalize lab test results like glucose levels (0–1 range).
+3. Encoding Categorical Variables	Convert categorical data into numeric format.	Use one-hot encoding for gender, disease type, insurance category.
+4. Feature Engineering	Create new informative features.	Compute “days since last admission” or “average hospital stay length.”
+5. Data Splitting	Split into training, validation, and test datasets.	70% training, 15% validation, 15% testing.
+
+3. Model Development (10 points)
+a. Selected Model and Justification
+
+👉 Logistic Regression Model
+
+Justification:
+
+Works well for binary classification problems like predicting readmission (Yes/No).
+
+Offers high interpretability, which is critical in healthcare where medical professionals must understand the reasoning behind predictions.
+
+Performs effectively with structured data and smaller datasets.
+
+Provides probability outputs that help assess risk levels.
+
+b. Hypothetical Confusion Matrix
+	Predicted: Readmitted (Yes)	Predicted: Not Readmitted (No)
+Actual: Readmitted (Yes)	80	20
+Actual: Not Readmitted (No)	25	175
+c. Calculating Precision and Recall
+
+Precision:
+Precision=TP/FP+TP​=80/25+80​=10580​=0.76
+
+Interpretation:
+
+Precision (0.76): 76% of patients predicted to be readmitted were actually readmitted.
+
+Recall (0.80): The model successfully detected 80% of all true readmissions.
+
+The balance between these two metrics shows the model performs reasonably well for healthcare prediction.
+
+
+4. Deployment (10 points)
+a. Steps to Integrate the Model into the Hospital System
+
+Model Packaging:
+
+Convert the trained model into a deployable format (e.g., .pkl or .onnx file).
+
+Use containerization tools such as Docker to ensure consistent environments across systems.
+
+API Development:
+
+Develop a REST API using frameworks like Flask or FastAPI.
+
+Allows the hospital’s information system to send patient data and receive risk predictions in real time.
+
+Integration with Hospital Management System (HMS):
+
+Connect the AI model API with the HMS database so doctors can view risk scores directly from patient profiles.
+
+User Interface (UI):
+
+Create a secure dashboard for doctors and nurses to visualize predictions, confidence scores, and alerts for high-risk patients.
+
+Monitoring and Feedback Loop:
+
+Continuously monitor model predictions, update with new data, and retrain periodically to maintain accuracy.
+
+Collect user feedback (from doctors) to improve performance and usability.
+
+b. Compliance with Healthcare Regulations (HIPAA)
+
+Data Anonymization:
+
+Remove personally identifiable information (PII) before model training.
+
+Replace patient IDs with encrypted identifiers.
+
+Secure Data Transmission:
+
+Use HTTPS and encryption standards (SSL/TLS) to protect data in transit.
+
+Access Control and Auditing:
+
+Limit model access to authorized staff only.
+
+Maintain logs of all prediction requests and data interactions.
+
+Ethical Transparency:
+
+Explain to medical staff and patients how the AI system makes predictions.
+
+Ensure the final decision remains under the supervision of healthcare professionals.
+
+5. Optimization (5 points)
+a. Overfitting Explanation
+
+Overfitting occurs when the model learns too many details or noise from the training data, performing well on it but poorly on new, unseen data.
+In healthcare, this can lead to unreliable predictions that may negatively affect patient care.
+
+b. Method to Address Overfitting
+
+👉 Regularization (L2 Regularization – Ridge Regression)
+
+How it works:
+
+Adds a penalty term to the model’s loss function, discouraging overly complex models.
+
+Prevents coefficients from growing too large, which helps the model generalize better.
+
+Formula (for Logistic Regression):
+
+Loss=Original Loss+λi=1∑n​wi2​
+λ = regularization strength
+
+Alternative techniques:
+
+Cross-validation: Ensures the model’s performance is consistent across multiple data subsets.
+
+Early Stopping: Stops training when validation loss starts increasing.
+
+Dropout (for neural networks): Randomly disables neurons during training to avoid dependency on specific nodes.

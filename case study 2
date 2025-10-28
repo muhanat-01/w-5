@@ -1,0 +1,64 @@
+Part 3: Critical Thinking (20 points)
+1. Ethics & Bias (10 points)
+a. How Biased Training Data Might Affect Patient Outcomes
+
+Unequal Predictions:
+If the training data contains more examples from specific demographic groups (e.g., young adults or urban patients), the model might perform poorly for underrepresented groups such as elderly or rural patients.
+
+Discriminatory Outcomes:
+A biased model could overestimate risk for certain patients, leading to unnecessary treatments, or underestimate it, causing missed readmission risks.
+
+Trust and Accountability Issues:
+Patients and healthcare providers might lose confidence in the AI system if predictions consistently disadvantage certain populations.
+
+b. Strategy to Mitigate Bias
+
+👉 Implement a Fairness-Aware Learning Pipeline
+
+Steps:
+
+Diverse Data Collection:
+
+Ensure datasets include balanced representation across age, gender, income, and ethnicity.
+
+Bias Detection Tools:
+
+Use fairness metrics (e.g., demographic parity, equal opportunity) to detect imbalance.
+
+Reweighing or Oversampling:
+
+Apply techniques like SMOTE (Synthetic Minority Oversampling) to balance underrepresented groups.
+
+Human Oversight:
+
+Involve clinicians in reviewing predictions, especially for critical cases, before final decisions are made.
+
+2. Trade-offs (10 points)
+a. Trade-off Between Model Interpretability and Accuracy
+
+High Accuracy Models (e.g., Deep Neural Networks):
+
+Provide excellent predictive performance but function as “black boxes” — difficult to explain.
+
+In healthcare, this lack of transparency can be problematic when doctors must justify decisions to patients or regulators.
+
+High Interpretability Models (e.g., Logistic Regression, Decision Trees):
+
+Easier to understand and explain why certain patients are at risk.
+
+Slightly less accurate but more trusted and ethically acceptable in medical contexts.
+
+✅ Conclusion:
+For healthcare, interpretability is usually prioritized over maximum accuracy to maintain trust, accountability, and compliance.
+
+b. Limited Computational Resources – Impact on Model Choice
+
+Hospitals with limited computing infrastructure may not support heavy models like deep neural networks.
+
+Solution:
+
+Choose lightweight models (e.g., Logistic Regression, Random Forest with limited depth).
+
+Use cloud-based services or edge deployment for scalable inference when needed.
+
+Optimize model size through quantization or pruning to reduce resource usage.

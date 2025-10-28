@@ -1,0 +1,71 @@
+Part 4: Reflection & Workflow Diagram (10 points)
+1. Reflection (5 points)
+
+a. Most Challenging Part of the Workflow:
+The most challenging part was the data preprocessing and bias mitigation stage.
+
+Healthcare data is often incomplete, unstructured, and sensitive.
+
+Balancing data quality with ethical standards (like privacy and fairness) required careful planning.
+
+Ensuring that cleaning, normalization, and encoding did not introduce bias added complexity.
+
+b. How I Would Improve with More Time/Resources:
+
+Collect More Diverse Data:
+
+Include additional hospitals or regional datasets for better generalization.
+
+Use Advanced Explainability Tools:
+
+Integrate SHAP or LIME to visually interpret model predictions.
+
+Automate Monitoring:
+
+Build dashboards to track model performance, bias, and concept drift over time.
+
+2. AI Development Workflow Diagram (5 points)
+
+Below is a simple flowchart-style representation of the AI development workflow, inspired by the CRISP-DM framework:
+
+         ┌────────────────────────┐
+         │ 1. Problem Definition  │
+         │ Identify objectives &  │
+         │ stakeholders           │
+         └────────────┬───────────┘
+                      │
+                      ▼
+         ┌────────────────────────┐
+         │ 2. Data Collection &   │
+         │ Preprocessing          │
+         │ Clean, normalize, and  │
+         │ engineer features      │
+         └────────────┬───────────┘
+                      │
+                      ▼
+         ┌────────────────────────┐
+         │ 3. Model Development   │
+         │ Choose algorithm, tune │
+         │ hyperparameters        │
+         └────────────┬───────────┘
+                      │
+                      ▼
+         ┌────────────────────────┐
+         │ 4. Evaluation          │
+         │ Validate performance   │
+         │ using metrics (F1, etc)│
+         └────────────┬───────────┘
+                      │
+                      ▼
+         ┌────────────────────────┐
+         │ 5. Deployment          │
+         │ Integrate model into   │
+         │ production systems     │
+         └────────────┬───────────┘
+                      │
+                      ▼
+         ┌────────────────────────┐
+         │ 6. Monitoring &        │
+         │ Maintenance            │
+         │ Track drift & retrain  │
+         └────────────────────────┘

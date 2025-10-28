@@ -1,0 +1,39 @@
+Question 4: Evaluation & Deployment
+
+a. Evaluation Metrics (2):
+
+Accuracy:
+
+Measures the percentage of correct predictions made by the model.
+
+Useful when classes (dropout vs. non-dropout) are balanced.
+
+F1-Score:
+
+Combines precision and recall into one metric.
+
+Ideal for this problem because the dataset may be imbalanced (fewer dropouts than non-dropouts).
+
+Ensures the model performs well in detecting true dropouts without too many false alarms.
+
+b. Concept Drift and Monitoring:
+
+Concept Drift refers to a change in the statistical patterns of data over time, causing the model’s predictions to become less accurate.
+
+Example: After a new scholarship policy, fewer students may drop out, changing the relationship between features and the target variable.
+
+Monitoring Strategy:
+
+Regularly compare new data predictions with actual outcomes.
+
+Use automated dashboards to track model performance metrics over time.
+
+Retrain the model periodically with updated data to maintain accuracy.
+
+c. Technical Challenge During Deployment:
+
+Scalability:
+
+When many student records are processed simultaneously, system performance may degrade.
+
+Solution: Use cloud-based deployment (e.g., AWS, Azure) and containerization (e.g., Docker) to handle variable loads efficiently.

@@ -1,0 +1,25 @@
+Question 2: Data Collection & Preprocessing
+
+a. Data Sources (2):
+
+University Database: Contains student records such as grades, attendance, course load, disciplinary history, and enrollment status.
+
+Learning Management System (LMS) Logs: Includes data on student engagement, time spent on online resources, assignment submissions, and discussion participation.
+
+b. Potential Bias in the Data (1):
+
+Socioeconomic Bias: Students from low-income backgrounds might be underrepresented or misinterpreted due to incomplete financial aid data, leading to unfair predictions that associate poverty with dropout likelihood.
+
+c. Preprocessing Steps (3):
+
+Handling Missing Data:
+
+Replace missing grades or attendance values with the average of similar students (imputation) or mark them as “unknown” if significant.
+
+Normalization:
+
+Scale numerical features (e.g., GPA, attendance rate) to a standard range (0–1) so that no single feature dominates model training.
+
+Encoding Categorical Variables:
+
+Convert non-numeric data (e.g., gender, program, department) into numerical format using one-hot encoding to make it machine-readable.

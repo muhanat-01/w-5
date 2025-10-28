@@ -1,0 +1,31 @@
+Question 3: Model Development
+
+a. Chosen Model and Justification:
+👉 Random Forest Classifier
+
+Justification:
+
+It handles both numerical and categorical data effectively.
+
+Resistant to overfitting because it averages results from multiple decision trees.
+
+Provides high accuracy and interpretable feature importance (helps identify top factors influencing dropout).
+
+b. Data Splitting Strategy:
+To train and evaluate the model fairly:
+
+Training Set (70%) – used to teach the model from existing data.
+
+Validation Set (15%) – used for hyperparameter tuning and performance checks during training.
+
+Test Set (15%) – used for final model evaluation to assess generalization on unseen data.
+
+c. Hyperparameters to Tune (2):
+
+Number of Trees (n_estimators):
+
+Controls how many decision trees the forest uses. More trees generally increase accuracy but also training time.
+
+Maximum Depth (max_depth):
+
+Determines how deep each tree can grow. Limiting depth helps prevent overfitting and improves generalization.
